@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Scanner & Solver</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-lg mx-auto">
+
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-4">Sudoku Scanner & Solver</h1>
+
+        <div class="bg-gray-900 rounded-lg overflow-hidden shadow-inner mb-4">
+            <video id="videoFeed" class="w-full h-auto" playsinline autoplay muted></video>
+        </div>
+
+        <canvas id="captureCanvas" class="hidden"></canvas>
+
+        <div class="flex space-x-4 mb-4">
+            <button id="scanButton"
+                class="flex-1 bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-blue-700 active:bg-blue-800 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+                1. Scan Puzzle
+            </button>
+            <button id="solveButton"
+                class="flex-1 bg-green-600 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-green-700 active:bg-green-800 transition-all focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50">
+                2. Solve
+            </button>
+        </div>
+        <button id="clearButton"
+            class="w-full bg-gray-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-600 active:bg-gray-700 transition-all focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50 mb-4">
+            Clear Grid
+        </button>
+        <button id="toggleCameraButton"
+            class="w-full bg-red-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-red-700 active:bg-red-800 transition-all focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50 mt-4">
+            Stop Camera
+        </button>
+
+        <div id="message" class="text-center font-medium text-lg mb-4 h-6">&nbsp;</div>
+
+        <div id="sudokuGrid">
+        </div>
+
+    </div>
+
+    <script src="main.js" type="module"></script>
+</body>
+
+</html>
